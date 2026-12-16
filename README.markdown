@@ -164,12 +164,13 @@ class SomeController extends AbstractController
 ```php
 use Knp\Bundle\SnappyBundle\Snappy\Response\PdfResponse;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class SomeController extends AbstractController
 {
     public function pdfAction(\Knp\Snappy\Pdf $knpSnappyPdf)
     {
-        $pageUrl = $this->generateUrl('homepage', array(), true); // use absolute path!
+        $pageUrl = $this->generateUrl('homepage', [], UrlGeneratorInterface::ABSOLUTE_URL);
 
         return new PdfResponse(
             $knpSnappyPdf->getOutput($pageUrl),
